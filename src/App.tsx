@@ -33,7 +33,7 @@ function PageLoader() {
 export function App() {
   return (
     <LanguageProvider>
-      <BrowserRouter>
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
         <Suspense fallback={<PageLoader />}>
           <Routes>
             <Route element={<Layout />}>
