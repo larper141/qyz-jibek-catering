@@ -31,9 +31,6 @@ export function Header() {
   const mainLinks = [
     { to: '/smart-buffet', label: t.nav.smartBuffet },
     { to: '/menu', label: t.nav.menu },
-    { to: '/gallery', label: t.nav.gallery },
-    { to: '/about', label: t.nav.about },
-    { to: '/contacts', label: t.nav.contacts },
   ];
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
