@@ -326,11 +326,14 @@ export function HomePage() {
       <section
         className="relative min-h-[92vh] flex items-center justify-center text-center chaverse-hero-bg text-[#f4eadb] overflow-hidden"
         onMouseMove={(e) => {
-          const rect = e.currentTarget.getBoundingClientRect();
-          const px = ((e.clientX - rect.left) / rect.width - 0.5) * 26;
-          const py = ((e.clientY - rect.top) / rect.height - 0.5) * 20;
-          e.currentTarget.style.setProperty('--px', `${px.toFixed(1)}px`);
-          e.currentTarget.style.setProperty('--py', `${py.toFixed(1)}px`);
+          const target = e.currentTarget;
+          const rect = target.getBoundingClientRect();
+          const px = ((e.clientX - rect.left) / rect.width - 0.5) * 20;
+          const py = ((e.clientY - rect.top) / rect.height - 0.5) * 14;
+          window.requestAnimationFrame(() => {
+            target.style.setProperty('--px', `${px.toFixed(1)}px`);
+            target.style.setProperty('--py', `${py.toFixed(1)}px`);
+          });
         }}
       >
         {/* Slow-moving gradient aurora blobs */}
@@ -348,24 +351,26 @@ export function HomePage() {
           aria-hidden="true"
         />
 
-        {/* Architectural golden arch frame + soft diffused light */}
+        {/* Architectural rectangular luxury frame with subtle gold corner accents */}
         <div
-          className="absolute top-[10%] left-1/2 w-[min(86vw,540px)] h-[78%] rounded-t-[280px] border border-gold/15 pointer-events-none"
+          className="absolute top-[11%] left-1/2 w-[min(88vw,680px)] h-[76%] rounded-2xl border border-gold/15 pointer-events-none transition-transform duration-300 ease-out"
           style={{
             background:
-              'linear-gradient(180deg, rgba(226,197,143,0.10) 0%, rgba(148,35,37,0.14) 55%, transparent 100%)',
-            boxShadow: 'inset 0 1px 40px rgba(226,197,143,0.08)',
-            maskImage: 'linear-gradient(180deg, black 0%, black 70%, transparent 100%)',
-            WebkitMaskImage: 'linear-gradient(180deg, black 0%, black 70%, transparent 100%)',
-            transform: 'translate3d(calc(-50% + var(--px, 0px) * 0.4), calc(var(--py, 0px) * 0.4), 0)',
+              'linear-gradient(180deg, rgba(226,197,143,0.08) 0%, rgba(148,35,37,0.12) 55%, transparent 100%)',
+            boxShadow: 'inset 0 1px 32px rgba(226,197,143,0.06)',
+            maskImage: 'linear-gradient(180deg, black 0%, black 72%, transparent 100%)',
+            WebkitMaskImage: 'linear-gradient(180deg, black 0%, black 72%, transparent 100%)',
+            transform: 'translate3d(calc(-50% + var(--px, 0px) * 0.35), calc(var(--py, 0px) * 0.35), 0)',
           }}
           aria-hidden="true"
         >
-          <div className="absolute inset-3 rounded-t-[268px] border border-gold/10" />
+          <div className="absolute inset-3 rounded-xl border border-gold/10" />
+          <span className="absolute -top-px left-6 h-px w-16 bg-gradient-to-r from-transparent via-gold/55 to-transparent" />
+          <span className="absolute -top-px right-6 h-px w-16 bg-gradient-to-r from-transparent via-gold/55 to-transparent" />
         </div>
-        {/* Banquet photography layer — full-bleed with smooth vertical mask so there is no horizontal seam */}
+        {/* Banquet photography layer — GPU-composited without heavy mix-blend */}
         <div
-          className="absolute inset-[-4%] bg-cover bg-center opacity-50 mix-blend-soft-light pointer-events-none animate-slow-zoom"
+          className="absolute inset-[-4%] bg-cover bg-center opacity-35 pointer-events-none animate-slow-zoom will-change-transform"
           style={{
             backgroundImage: "url('/images/hero-catering.jpg')",
             maskImage:

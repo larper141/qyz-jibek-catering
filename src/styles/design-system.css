@@ -97,7 +97,6 @@
 
   .hero-aurora-blob {
     border-radius: 50%;
-    filter: blur(72px);
     pointer-events: none;
     will-change: transform, opacity;
   }
@@ -105,13 +104,14 @@
   .hero-sheen-layer {
     background: linear-gradient(
       115deg,
-      transparent 30%,
-      rgba(226, 197, 143, 0.1) 48%,
-      rgba(255, 255, 255, 0.06) 50%,
-      transparent 68%
+      transparent 35%,
+      rgba(226, 197, 143, 0.08) 49%,
+      rgba(255, 255, 255, 0.05) 51%,
+      transparent 65%
     );
-    background-size: 220% 220%;
-    animation: sheenSweep 14s ease-in-out infinite;
+    transform: translate3d(-35%, 0, 0);
+    animation: sheenSweep 16s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    will-change: transform, opacity;
   }
 
   .hero-dust {
@@ -132,9 +132,8 @@
 }
 
 @keyframes sheenSweep {
-  0% { background-position: 140% 0%; }
-  50% { background-position: -40% 100%; }
-  100% { background-position: 140% 0%; }
+  0%, 100% { transform: translate3d(-32%, -6%, 0); opacity: 0.45; }
+  50% { transform: translate3d(32%, 6%, 0); opacity: 0.9; }
 }
 
 @keyframes dustFloat {
