@@ -4,6 +4,7 @@ import {
   ArrowLeft,
   ArrowRight,
   Award,
+  CalendarDays,
   Check,
   ChevronLeft,
   ChevronRight,
@@ -15,6 +16,7 @@ import {
   Phone,
   Send,
   ShieldCheck,
+  Star,
   UtensilsCrossed,
   X,
 } from 'lucide-react';
@@ -277,7 +279,7 @@ export function HomePage() {
 
   const currentSlide = SIGNATURE_SLIDES[slideIdx];
   const activeLightboxItem = lightboxIndex !== null ? galleryItems[lightboxIndex] : null;
-  const advantageIcons = [UtensilsCrossed, ShieldCheck, Award, Clock];
+  const advantageIcons = [Clock, Star, UtensilsCrossed, Award, ShieldCheck, CalendarDays];
 
   return (
     <div className="overflow-hidden">
