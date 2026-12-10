@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Clock, Instagram, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { useLanguage } from '@/i18n/LanguageContext';
+import { buildWhatsAppUrl } from '@/utils/whatsapp';
 import { Container } from '@/components/ui/Container';
 
 export function Footer() {
@@ -116,12 +117,12 @@ export function Footer() {
               <li className="flex items-center gap-2.5">
                 <MessageCircle className="h-4 w-4 text-gold-light shrink-0" />
                 <a
-                  href="https://wa.me/77779889222"
+                  href={buildWhatsAppUrl()}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="hover:text-gold-light transition-colors"
                 >
-                  WhatsApp: +7 (777) 988-92-22
+                  WhatsApp: +7 (702) 623-44-98
                 </a>
               </li>
               <li className="flex items-center gap-2.5">

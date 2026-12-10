@@ -28,6 +28,7 @@ import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
 import { Reveal } from '@/components/ui/Reveal';
 import { useAutoCarousel } from '@/hooks/useAutoCarousel';
+import { buildWhatsAppUrl } from '@/utils/whatsapp';
 
 type MenuFilter = 'all' | 'buffet' | 'coffee_break' | 'celebration' | 'national' | 'desserts';
 
@@ -1063,9 +1064,9 @@ export function HomePage() {
                   <div className="font-semibold text-espresso">{t.contactsSection.phoneValue}</div>
                 </a>
                 <a
-                  href="https://wa.me/77779889222"
+                  href={buildWhatsAppUrl()}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="rounded-xl border border-sand bg-ivory/80 p-4 space-y-1 hover:border-wine transition-colors"
                 >
                   <MessageCircle className="h-4 w-4 text-wine" />

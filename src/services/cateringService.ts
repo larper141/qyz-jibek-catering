@@ -34,7 +34,7 @@ export const DEFAULT_COMPANY_SETTINGS: CompanySettings = {
   addressRu: 'г. Кызылорда, переулок Сужикова, 11а',
   addressKk: 'Қызылорда қ., Сүжіков тұйық көшесі, 11а',
   phone: '+7 (702) 623-44-98',
-  whatsapp: '+7 (777) 988-92-22',
+  whatsapp: '+7 (702) 623-44-98',
   email: 'qyzjibekcatering@gmail.com',
   workingHoursRu: 'Ежедневно: 10:00 – 19:00',
   workingHoursKk: 'Күн сайын: 10:00 – 19:00',
