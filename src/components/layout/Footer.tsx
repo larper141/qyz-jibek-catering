@@ -13,11 +13,11 @@ export function Footer() {
           {/* Brand */}
           <div className="space-y-4">
             <div className="flex items-center gap-3.5">
-              <div className="h-16 w-16 shrink-0 overflow-hidden rounded-full border border-gold/60 bg-[#7e1c1c] shadow-luxury-sm">
+              <div className="h-16 w-16 shrink-0 overflow-hidden rounded-full border border-gold/60 bg-[#942325] shadow-luxury-sm">
                 <img
                   src="/images/qyz-jibek-logo.jpg"
                   alt="QYZ JIBEK group | estd - 1995"
-                  className="h-full w-full object-cover object-[50%_27%] scale-[1.16]"
+                  className="h-full w-full object-cover object-center"
                 />
               </div>
               <div>

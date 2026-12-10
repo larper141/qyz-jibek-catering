@@ -77,11 +77,11 @@ export function Header() {
       {/* Main bar */}
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 sm:px-8 lg:px-12 py-3.5">
         <Link to="/" className="group flex items-center gap-3 shrink-0">
-          <div className="relative h-12 w-12 rounded-full border border-gold/75 bg-[#7e1c1c] overflow-hidden shadow-luxury-sm transition-transform duration-500 group-hover:scale-105">
+          <div className="relative h-12 w-12 rounded-full border border-gold/75 bg-[#942325] overflow-hidden shadow-luxury-sm transition-transform duration-500 group-hover:scale-105">
             <img
               src="/images/qyz-jibek-logo.jpg"
               alt="QYZ JIBEK"
-              className="h-full w-full object-cover object-[50%_27%] scale-[1.16]"
+              className="h-full w-full object-cover object-center"
             />
           </div>
           <div className="flex flex-col">
