@@ -351,22 +351,20 @@ export function HomePage() {
           aria-hidden="true"
         />
 
-        {/* Architectural rectangular luxury frame with subtle gold corner accents */}
+        {/* Architectural golden arch frame — slightly more compact than before */}
         <div
-          className="absolute top-[11%] left-1/2 w-[min(88vw,680px)] h-[76%] rounded-2xl border border-gold/15 pointer-events-none transition-transform duration-300 ease-out"
+          className="absolute top-[12%] left-1/2 w-[min(80vw,490px)] h-[72%] rounded-t-[260px] border border-gold/15 pointer-events-none transition-transform duration-300 ease-out"
           style={{
             background:
-              'linear-gradient(180deg, rgba(226,197,143,0.08) 0%, rgba(148,35,37,0.12) 55%, transparent 100%)',
-            boxShadow: 'inset 0 1px 32px rgba(226,197,143,0.06)',
-            maskImage: 'linear-gradient(180deg, black 0%, black 72%, transparent 100%)',
-            WebkitMaskImage: 'linear-gradient(180deg, black 0%, black 72%, transparent 100%)',
+              'linear-gradient(180deg, rgba(226,197,143,0.10) 0%, rgba(148,35,37,0.14) 55%, transparent 100%)',
+            boxShadow: 'inset 0 1px 32px rgba(226,197,143,0.08)',
+            maskImage: 'linear-gradient(180deg, black 0%, black 70%, transparent 100%)',
+            WebkitMaskImage: 'linear-gradient(180deg, black 0%, black 70%, transparent 100%)',
             transform: 'translate3d(calc(-50% + var(--px, 0px) * 0.35), calc(var(--py, 0px) * 0.35), 0)',
           }}
           aria-hidden="true"
         >
-          <div className="absolute inset-3 rounded-xl border border-gold/10" />
-          <span className="absolute -top-px left-6 h-px w-16 bg-gradient-to-r from-transparent via-gold/55 to-transparent" />
-          <span className="absolute -top-px right-6 h-px w-16 bg-gradient-to-r from-transparent via-gold/55 to-transparent" />
+          <div className="absolute inset-3 rounded-t-[248px] border border-gold/10" />
         </div>
         {/* Banquet photography layer — GPU-composited without heavy mix-blend */}
         <div
