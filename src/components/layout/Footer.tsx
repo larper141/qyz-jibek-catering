@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Clock, Instagram, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { useLanguage } from '@/i18n/LanguageContext';
 import { buildWhatsAppUrl } from '@/utils/whatsapp';
 import { Container } from '@/components/ui/Container';
@@ -126,20 +126,9 @@ export function Footer() {
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
-                <Instagram className="h-4 w-4 text-gold-light shrink-0" />
-                <a
-                  href="https://www.instagram.com/qyzjibek.kzo"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="hover:text-gold-light transition-colors"
-                >
-                  @qyzjibek.kzo
-                </a>
-              </li>
-              <li className="flex items-center gap-2.5">
                 <Mail className="h-4 w-4 text-gold-light shrink-0" />
-                <a href="mailto:qyzjibekcatering@gmail.com" className="hover:text-gold-light transition-colors">
-                  qyzjibekcatering@gmail.com
+                <a href="mailto:too_raim@mail.ru" className="hover:text-gold-light transition-colors">
+                  too_raim@mail.ru
                 </a>
               </li>
               <li className="flex items-center gap-2.5">

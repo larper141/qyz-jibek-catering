@@ -9,7 +9,6 @@ import {
   ChevronRight,
   Clock,
   Expand,
-  Instagram,
   Mail,
   MapPin,
   MessageCircle,
@@ -462,9 +461,7 @@ export function HomePage() {
               <span className="text-gold">✦</span>
               <span>100% ХАЛАЛ</span>
               <span className="text-gold">✦</span>
-              <span>{language === 'kk' ? 'ҚЫЗЫЛОРДА · СҮЖІКОВ Т.К., 11А' : 'КЫЗЫЛОРДА · ПЕР. СУЖИКОВА, 11А'}</span>
-              <span className="text-gold">✦</span>
-              <span>@QYZJIBEK.KZO</span>
+              <span>{language === 'kk' ? 'ҚЫЗЫЛОРДА · МҰХАМЕДҒАЛИ СУЖИКОВ КӨШЕСІ, 11А' : 'КЫЗЫЛОРДА · УЛ. МУХАМЕДГАЛИ СУЖИКОВА, 11А'}</span>
               <span className="text-gold">✦</span>
             </div>
           ))}
@@ -1078,7 +1075,7 @@ export function HomePage() {
                   </div>
                 </a>
                 <a
-                  href="mailto:qyzjibekcatering@gmail.com"
+                  href="mailto:too_raim@mail.ru"
                   className="rounded-xl border border-sand bg-ivory/80 p-4 space-y-1 hover:border-wine transition-colors"
                 >
                   <Mail className="h-4 w-4 text-wine" />
@@ -1086,23 +1083,6 @@ export function HomePage() {
                     {t.contactsSection.emailLabel}
                   </div>
                   <div className="font-semibold text-espresso">{t.contactsSection.emailValue}</div>
-                </a>
-                <a
-                  href="https://www.instagram.com/qyzjibek.kzo"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="sm:col-span-2 rounded-xl border border-gold/50 bg-ivory/90 p-4 flex items-center justify-between hover:border-wine transition-colors"
-                >
-                  <div className="flex items-center gap-3">
-                    <Instagram className="h-5 w-5 text-wine" />
-                    <div>
-                      <div className="text-[11px] uppercase tracking-wider text-umber">
-                        Instagram · Qyz Jibek Kyzylorda
-                      </div>
-                      <div className="font-semibold text-espresso">@qyzjibek.kzo</div>
-                    </div>
-                  </div>
-                  <ArrowRight className="h-4 w-4 text-wine" />
                 </a>
               </div>
             </div>
