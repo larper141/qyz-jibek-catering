@@ -12,6 +12,9 @@ const BuffetsPage = lazy(() =>
 const SmartBuffetPage = lazy(() =>
   import('@/pages/SmartBuffetPage').then((m) => ({ default: m.SmartBuffetPage }))
 );
+const MenuCatalogPage = lazy(() =>
+  import('@/pages/MenuCatalogPage').then((m) => ({ default: m.MenuCatalogPage }))
+);
 const OrderPage = lazy(() =>
   import('@/pages/OrderPage').then((m) => ({ default: m.OrderPage }))
 );
@@ -53,10 +56,7 @@ export function App() {
                   />
                 }
               />
-              <Route
-                path="/menu"
-                element={<StageStubPage titleRu="Каталог меню" titleKk="Мәзір каталогы" />}
-              />
+              <Route path="/menu" element={<MenuCatalogPage />} />
               <Route
                 path="/gallery"
                 element={<StageStubPage titleRu="Галерея" titleKk="Галерея" />}

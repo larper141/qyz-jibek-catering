@@ -83,6 +83,8 @@ export interface MenuItem {
   name_kk: string;
   description_ru: string;
   description_kk: string;
+  ingredients_ru?: string[];
+  ingredients_kk?: string[];
   price_kzt: number;
   weight_grams: number;
   min_order_qty: number;
@@ -106,6 +108,8 @@ export interface ServicePackage {
   title_kk: string;
   description_ru: string;
   description_kk: string;
+  ingredients_ru?: string[];
+  ingredients_kk?: string[];
   price_kzt: number;
   price_unit_ru: string;
   price_unit_kk: string;

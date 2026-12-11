@@ -81,6 +81,8 @@ interface RawMenuRow {
   name_kk: string;
   description_ru: string;
   description_kk: string;
+  ingredients_ru?: string[] | null;
+  ingredients_kk?: string[] | null;
   price_kzt: number;
   weight_grams: number;
   min_order_qty: number;
@@ -104,6 +106,8 @@ interface RawServiceRow {
   title_kk: string;
   description_ru: string;
   description_kk: string;
+  ingredients_ru?: string[] | null;
+  ingredients_kk?: string[] | null;
   price_kzt: number;
   price_unit_ru: string;
   price_unit_kk: string;
@@ -206,6 +210,7 @@ export const cateringService = {
       if (!error && data && data.length > 0) {
         return (data as RawMenuRow[]).map((row) => {
           const ov = overrides[row.id];
+          const fallbackMatch = INITIAL_MENU_ITEMS.find((m) => m.slug === row.slug);
           return {
             id: row.id,
             category_id: row.category_id,
@@ -215,6 +220,14 @@ export const cateringService = {
             name_kk: row.name_kk,
             description_ru: row.description_ru,
             description_kk: row.description_kk,
+            ingredients_ru:
+              Array.isArray(row.ingredients_ru) && row.ingredients_ru.length > 0
+                ? row.ingredients_ru
+                : fallbackMatch?.ingredients_ru,
+            ingredients_kk:
+              Array.isArray(row.ingredients_kk) && row.ingredients_kk.length > 0
+                ? row.ingredients_kk
+                : fallbackMatch?.ingredients_kk,
             price_kzt: row.price_kzt,
             weight_grams: row.weight_grams,
             min_order_qty: row.min_order_qty,
