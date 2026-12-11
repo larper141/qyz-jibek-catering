@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
   ArrowRight,
@@ -88,6 +88,8 @@ export function MenuCatalogPage() {
       : 'coffee_break';
 
   const [activeSection, setActiveSection] = useState<CatalogSectionKey>(initialSection);
+  const [sectionFading, setSectionFading] = useState(false);
+  const switchTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     let mounted = true;
@@ -114,9 +116,27 @@ export function MenuCatalogPage() {
     return () => window.removeEventListener('keydown', onKey);
   }, [selectedDish]);
 
+  useEffect(() => {
+    return () => {
+      if (switchTimerRef.current !== null) {
+        window.clearTimeout(switchTimerRef.current);
+      }
+    };
+  }, []);
+
   const handleSelectSection = (key: CatalogSectionKey) => {
-    setActiveSection(key);
-    setSearchParams({ section: key }, { replace: true });
+    if (key === activeSection) return;
+    if (switchTimerRef.current !== null) {
+      window.clearTimeout(switchTimerRef.current);
+    }
+    setSectionFading(true);
+    switchTimerRef.current = window.setTimeout(() => {
+      setActiveSection(key);
+      setSearchParams({ section: key }, { replace: true });
+      window.requestAnimationFrame(() => {
+        setSectionFading(false);
+      });
+    }, 180);
   };
 
   // Strict per-section filtering: no dishes from other event types appear in the active section
@@ -213,7 +233,12 @@ export function MenuCatalogPage() {
           })}
         </div>
 
-        {/* Active Section Header */}
+        {/* Active Section Header + Dishes Grid with smooth crossfade */}
+        <div
+          className={`space-y-8 transition-all duration-300 ease-luxury ${
+            sectionFading ? 'opacity-0 translate-y-2' : 'opacity-100 translate-y-0'
+          }`}
+        >
         <div className="flex flex-wrap items-end justify-between gap-4 border-b border-beige pb-5">
           <div>
             <span className="text-[11px] uppercase tracking-[0.24em] text-gold-dark font-semibold">
@@ -332,6 +357,7 @@ export function MenuCatalogPage() {
             })}
           </div>
         )}
+        </div>
       </Container>
 
       {/* Dish Composition Modal */}
